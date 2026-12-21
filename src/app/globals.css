@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --brand-olive: #596344;
+  --brand-cream: #f4ebdd;
+  --brand-terracotta: #925a3f;
+  --brand-sage: #676d51;
+  --brand-ink: #302f29;
+  --brand-surface: #fbf7ef;
+  --brand-muted: #eee4d4;
+  --brand-border: #e3d7c6;
+  --brand-on-accent: #fbf7ef;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --brand-olive: #b5c19c;
+  --brand-cream: #19241f;
+  --brand-terracotta: #d6a080;
+  --brand-sage: #a8b197;
+  --brand-ink: #f1eddf;
+  --brand-surface: #24332c;
+  --brand-muted: #202d27;
+  --brand-border: #3b4b41;
+  --brand-on-accent: #19241f;
+}
+
+:root:not([data-theme="dark"]) .theme-icon-moon,
+:root[data-theme="dark"] .theme-icon-sun {
+  display: none;
+}
+
+@theme inline {
+  --color-olive: var(--brand-olive);
+  --color-cream: var(--brand-cream);
+  --color-terracotta: var(--brand-terracotta);
+  --color-sage: var(--brand-sage);
+  --color-ink: var(--brand-ink);
+  --color-surface: var(--brand-surface);
+  --color-border: var(--brand-border);
+  --color-muted: var(--brand-muted);
+  --color-on-brand: var(--brand-on-accent);
+  --font-sans: "Manrope", "DM Sans", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--brand-cream);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--brand-cream);
+  color: var(--brand-ink);
+  font-family: "Manrope", "DM Sans", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  background-image: radial-gradient(ellipse at 8% 0%, color-mix(in srgb, var(--brand-terracotta) 4%, transparent), transparent 36rem);
+}
+
+:focus-visible {
+  outline: 3px solid var(--brand-terracotta);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--brand-terracotta) 28%, transparent);
+  color: var(--brand-ink);
+}
+
+.toast-enter {
+  animation: toast-enter 180ms ease-out both;
+}
+
+.route-enter {
+  animation: route-arrive 190ms ease-out both;
+}
+
+@keyframes route-arrive {
+  from { opacity: 0; transform: translateY(0.25rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes toast-enter {
+  from { opacity: 0; transform: translateY(0.4rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .toast-enter {
+    animation: none;
+  }
+
+  .route-enter {
+    animation: none;
+  }
+}

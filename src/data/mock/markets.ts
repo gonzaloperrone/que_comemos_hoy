@@ -1,0 +1,117 @@
+import { foodImages } from "./images";
+import type { Coordinates, DatedPrice, DemoContactLinks, ProductPrice } from "./location";
+
+export const markets = [
+  {
+    slug: "mercado-de-muestra-a-demo",
+    name: "Mercado de muestra A",
+    description: "Comercio ficticio con carnes y productos frescos de ejemplo.",
+    category: "Carnicería",
+    neighborhood: "Centro",
+    coordinates: { latitude: -34.9057, longitude: -56.1911 },
+    products: ["pollo", "carne vacuna", "cerdo"],
+    tags: ["pollo", "carnicería", "fresco", "carne"],
+    image: foodImages.brunch,
+    address: "Dirección de muestra · Centro, Montevideo",
+    hours: ["Lun a sáb: 08:00–19:00 (horario ficticio)"],
+    gallery: [foodImages.brunch, foodImages.pasta],
+    productDetails: [
+      { name: "Pollo", price: { amount: 245, currency: "UYU", updatedAt: "2026-12-14" } },
+      { name: "Carne vacuna", price: { amount: 390, currency: "UYU", updatedAt: "2026-12-14" } },
+      { name: "Cerdo", price: { amount: 310, currency: "UYU", updatedAt: "2026-12-14" } },
+    ],
+    promotions: [],
+    sponsored: false,
+  },
+  {
+    slug: "almacen-de-muestra-b-demo",
+    name: "Almacén de muestra B",
+    description: "Un almacén ficticio de demostración con artículos de despensa.",
+    category: "Almacén",
+    neighborhood: "Pocitos",
+    coordinates: { latitude: -34.9172, longitude: -56.1527 },
+    products: ["arroz", "pasta", "legumbres", "aceite"],
+    tags: ["almacén", "despensa", "pastas", "legumbres"],
+    image: foodImages.pasta,
+    address: "Dirección de muestra · Pocitos, Montevideo",
+    hours: ["Lun a dom: 09:00–20:00 (horario ficticio)"],
+    gallery: [foodImages.pasta, foodImages.cafe],
+    productDetails: [
+      { name: "Arroz", price: { amount: 95, currency: "UYU", updatedAt: "2026-12-13" } },
+      { name: "Pasta", price: { amount: 125, currency: "UYU", updatedAt: "2026-12-13" } },
+      { name: "Legumbres", price: { amount: 110, currency: "UYU", updatedAt: "2026-12-13" } },
+    ],
+    promotions: [],
+    sponsored: false,
+  },
+  {
+    slug: "mercado-de-muestra-c-demo",
+    name: "Mercado de muestra C",
+    description: "Comercio ficticio de frutas, verduras y productos de estación.",
+    category: "Frutas y verduras",
+    neighborhood: "Ciudad Vieja",
+    coordinates: { latitude: -34.9064, longitude: -56.2115 },
+    products: ["tomate", "zanahoria", "hojas verdes", "fruta"],
+    tags: ["verduras", "frutas", "vegetales", "fresco"],
+    image: foodImages.pizza,
+    address: "Dirección de muestra · Ciudad Vieja, Montevideo",
+    hours: ["Mar a sáb: 08:00–18:00 (horario ficticio)"],
+    gallery: [foodImages.pizza, foodImages.brunch],
+    productDetails: [
+      { name: "Tomate", price: { amount: 85, currency: "UYU", updatedAt: "2026-12-11" } },
+      { name: "Zanahoria", price: { amount: 65, currency: "UYU", updatedAt: "2026-12-11" } },
+      { name: "Hojas verdes", price: { amount: 90, currency: "UYU", updatedAt: "2026-12-11" } },
+    ],
+    promotions: [],
+    sponsored: false,
+  },
+  {
+    slug: "puesto-de-muestra-d-demo",
+    name: "Puesto de muestra D",
+    description: "Un puesto ficticio de demostración con huevos y productos frescos.",
+    category: "Productos frescos",
+    neighborhood: "Parque Rodó",
+    coordinates: { latitude: -34.9161, longitude: -56.1719 },
+    products: ["pollo", "huevos", "hierbas", "verduras"],
+    tags: ["pollo", "huevos", "fresco", "productos de estación"],
+    image: foodImages.brunch,
+    address: "Dirección de muestra · Parque Rodó, Montevideo",
+    hours: ["Lun a sáb: 07:00–17:00 (horario ficticio)"],
+    gallery: [foodImages.brunch, foodImages.dessert],
+    productDetails: [
+      { name: "Pollo", price: { amount: 250, currency: "UYU", updatedAt: "2026-12-09" } },
+      { name: "Huevos", price: { amount: 180, currency: "UYU", updatedAt: "2026-12-09" } },
+      { name: "Hierbas", price: { amount: 70, currency: "UYU", updatedAt: "2026-12-09" } },
+    ],
+    promotions: [],
+    sponsored: false,
+  },
+  {
+    slug: "comercio-de-muestra-e-demo",
+    name: "Comercio de muestra E",
+    description: "Otro comercio ficticio para probar la búsqueda por productos.",
+    category: "Productos frescos",
+    neighborhood: "Carrasco",
+    coordinates: { latitude: -34.8852, longitude: -56.0612 },
+    products: ["pollo", "verduras", "huevos"],
+    tags: ["pollo", "fresco", "verduras"],
+    image: foodImages.burger,
+    address: "Dirección de muestra · Carrasco, Montevideo",
+    hours: ["Lun a dom: 08:00–18:00 (horario ficticio)"],
+    gallery: [foodImages.burger, foodImages.pizza],
+    productDetails: [
+      { name: "Pollo", price: { amount: 248, currency: "UYU", updatedAt: "2026-12-07" } },
+      { name: "Verduras", price: { amount: 120, currency: "UYU", updatedAt: "2026-12-07" } },
+      { name: "Huevos", price: { amount: 185, currency: "UYU", updatedAt: "2026-12-07" } },
+    ],
+    promotions: [],
+    sponsored: false,
+  },
+] as const;
+
+export type MarketMock = (typeof markets)[number] & {
+  coordinates: Coordinates;
+  price?: DatedPrice;
+  productPrices?: readonly ProductPrice[];
+  contact?: DemoContactLinks;
+};

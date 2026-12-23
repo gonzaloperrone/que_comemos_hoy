@@ -12,5 +12,8 @@ export const homeCategories = [
   { name: "Postres", slug: "postres", image: foodImages.dessert },
 ] as const;
 
+// Selección editorial estable para la portada; el catálogo completo conserva todas las categorías.
+export const featuredHomeCategories = homeCategories.slice(0, 5);
+
 export const featuredRestaurants = restaurants.filter((restaurant) => restaurant.featured).slice(0, 3);
 export const recommendedRestaurants = restaurants.filter((restaurant) => restaurant.recommended);

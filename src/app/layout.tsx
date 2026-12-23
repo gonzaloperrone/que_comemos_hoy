@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { LocalActivityProvider } from "@/components/features/activity/LocalActivityProvider";
+import { ActivityProvider } from "@/components/features/activity/ActivityProvider";
 import { SiteFrame } from "@/components/layout/SiteFrame";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
 import { ToastProvider } from "@/components/ui/ToastProvider";
@@ -38,7 +38,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Script dangerouslySetInnerHTML={{ __html: themeInitializationScript }} id="qch-theme-init" strategy="beforeInteractive" />
         <ThemeProvider>
           <ToastProvider>
-          <LocalActivityProvider>
+          <ActivityProvider>
           <a
             className="sr-only z-50 rounded-lg bg-olive px-4 py-3 font-semibold text-on-brand focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
             href="#main-content"
@@ -46,7 +46,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             Ir al contenido
           </a>
           <SiteFrame>{children}</SiteFrame>
-          </LocalActivityProvider>
+          </ActivityProvider>
           </ToastProvider>
         </ThemeProvider>
       </body>

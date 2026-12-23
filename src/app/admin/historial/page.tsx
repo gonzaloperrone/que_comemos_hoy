@@ -1,0 +1,7 @@
+import { createClient } from "@/lib/supabase/server";
+
+export default async function AdminHistoryPage() {
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("admin_audit_log").select("id,actor_id,action,entity_type,entity_id,occurred_at,details").order("occurred_at", { ascending: false }).limit(200);
+  return <div className="mx-auto max-w-6xl space-y-5 pb-10"><header className="border-b border-border pb-4"><p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink/55">Auditoría</p><h1 className="mt-1 text-2xl font-semibold text-ink">Historial de actividad</h1><p className="mt-1 text-sm text-ink/65">Registro de operaciones administrativas que generan eventos de auditoría.</p></header>{error && <p className="border-l-4 border-terracotta bg-muted px-3 py-2 text-sm">No se pudo consultar el historial.</p>}{data?.length ? <div className="divide-y divide-border border-y border-border bg-surface">{data.map((entry) => <article className="grid gap-1 px-3 py-3 sm:grid-cols-[1fr_180px] sm:items-center" key={entry.id}><div><p className="text-sm font-medium text-ink">{entry.action.replaceAll("_", " ")}</p><p className="mt-0.5 text-xs text-ink/55">{entry.entity_type}{entry.entity_id ? ` · ${entry.entity_id}` : ""}</p></div><time className="text-xs text-ink/50 sm:text-right">{new Date(entry.occurred_at).toLocaleString("es-UY")}</time></article>)}</div> : <p className="border-y border-border bg-surface px-3 py-6 text-sm text-ink/55">No hay eventos de auditoría registrados.</p>}</div>;
+}

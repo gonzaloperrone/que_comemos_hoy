@@ -7,9 +7,12 @@ type ImageWithFallbackProps = Omit<ImageProps, "onError">;
 
 export function ImageWithFallback(props: ImageWithFallbackProps) {
   const [failedSource, setFailedSource] = useState<string | null>(null);
+  const [loadedSource, setLoadedSource] = useState<string | null>(null);
   const { alt, className, src } = props;
+  const { onLoad, ...imageProps } = props;
   const sourceKey = typeof src === "string" ? src : "src" in src ? src.src : "static-image";
   const showFallback = failedSource === sourceKey;
+  const isLoaded = loadedSource === sourceKey;
 
   if (showFallback) {
     return (
@@ -29,5 +32,8 @@ export function ImageWithFallback(props: ImageWithFallbackProps) {
     );
   }
 
-  return <Image {...props} alt={alt} onError={() => setFailedSource(sourceKey)} />;
+  return <>
+    {props.fill && !isLoaded && <span aria-hidden="true" className="absolute inset-0 z-0 overflow-hidden bg-muted motion-reduce:animate-none"><span className="absolute inset-y-0 -left-1/2 w-1/2 bg-gradient-to-r from-transparent via-sage-surface/70 to-transparent motion-safe:animate-[image-shimmer_1.5s_ease-in-out_infinite]" /></span>}
+    <Image {...imageProps} alt={alt} className={`${className ?? ""} ${props.fill ? `transition-opacity duration-200 motion-reduce:transition-none ${isLoaded ? "opacity-100" : "opacity-0"}` : ""}`} onError={() => setFailedSource(sourceKey)} onLoad={(event) => { setLoadedSource(sourceKey); onLoad?.(event); }} />
+  </>;
 }

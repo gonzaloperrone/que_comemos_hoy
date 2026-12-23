@@ -34,6 +34,16 @@ En la fase visual, los roles se representan mediante pantallas de demostración;
 
 En una fase futura habrá dos cuentas administrativas individuales, Gonzalo y Luciana, con los mismos permisos. No crear cuentas ni credenciales ahora; el backend asignará el rol cuando se integre Supabase.
 
+### PWA administrativa futura
+
+- La web pública seguirá disponible normalmente desde el navegador y no requerirá instalar ninguna aplicación.
+- El panel administrativo podrá instalarse en Windows como PWA y abrirse en una ventana independiente.
+- Tendrá nombre, ícono y acceso directo propios: **Qué comemos hoy – Administración**.
+- Al abrirla, llevará directamente al panel `/admin`.
+- Gonzalo y Luciana usarán cuentas individuales de administrador; la sesión segura se conservará entre aperturas mientras siga vigente y se solicitará autenticación nuevamente cuando caduque.
+- El servidor verificará la autorización administrativa. La PWA reutilizará este proyecto Next.js y la misma base Supabase; no será una aplicación ni un backend independientes.
+- Esta es una decisión de producto futura: no implementar la PWA ni conectar Supabase durante la etapa visual actual.
+
 ## 3. Principios editoriales y de confianza
 
 - El catálogo inicial será seleccionado y administrado por la creadora.

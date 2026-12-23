@@ -79,7 +79,7 @@ export default async function RecipeDetailPage({ params }: RecipeDetailPageProps
             {recipe.steps.length > 0 ? <ol className="mt-4 space-y-3">
               {recipe.steps.map((step, index) => (
                 <li className="flex gap-3 rounded-2xl border border-border bg-surface p-4" key={step}>
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-terracotta text-sm font-extrabold text-on-brand">{index + 1}</span>
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-terracotta text-sm font-extrabold text-on-terracotta">{index + 1}</span>
                   <p className="pt-1 text-sm leading-relaxed text-ink/80">{step}</p>
                 </li>
               ))}

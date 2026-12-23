@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AccountAvatar } from "@/components/features/account/AccountAvatar";
-import { useLocalActivity } from "@/components/features/activity/LocalActivityProvider";
+import { useActivity } from "@/components/features/activity/ActivityProvider";
 
 const items = [
   { href: "/", label: "Inicio", icon: "home" },
@@ -41,7 +41,7 @@ function isActivePath(pathname: string, href: string) {
 
 export function BottomNavigation() {
   const pathname = usePathname();
-  const { session } = useLocalActivity();
+  const { session } = useActivity();
 
   return (
     <nav aria-label="Navegación inferior" className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-surface/95 pb-[env(safe-area-inset-bottom)] shadow-lg shadow-ink/10 backdrop-blur-md lg:hidden">

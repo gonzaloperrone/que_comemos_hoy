@@ -29,7 +29,7 @@ export default async function MarketDetailPage({ params }: MarketDetailPageProps
         <div className="flex flex-wrap items-center gap-2">
           <span className="rounded-full bg-sage/10 px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-sage">{market.category}</span>
           <span className="rounded-full bg-cream px-3 py-1.5 text-xs font-semibold text-ink/70">{market.neighborhood} · Montevideo · demo</span>
-          {market.sponsored && <span className="rounded-full bg-terracotta px-3 py-1.5 text-xs font-bold text-on-brand">Contenido patrocinado · demo</span>}
+          {market.sponsored && <span className="rounded-lg bg-terracotta px-3 py-1.5 text-xs font-bold text-on-terracotta">Contenido patrocinado · demo</span>}
         </div>
         <p className="mt-4 text-xs font-bold uppercase tracking-[0.14em] text-sage">Comercio de demostración</p>
         <h1 className="mt-1 break-words text-3xl font-extrabold tracking-tight text-sage sm:text-4xl">{market.name}</h1>

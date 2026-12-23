@@ -1,27 +1,27 @@
-import Link from "next/link";
 import { CategoryCard } from "@/components/features/categories/CategoryCard";
 import { RestaurantCard } from "@/components/features/restaurants/RestaurantCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ImageWithFallback } from "@/components/ui/ImageWithFallback";
-import { featuredRestaurants, homeCategories, homeImages, recommendedRestaurants } from "@/data/mock/home";
+import { Button, ButtonLink } from "@/components/ui/Button";
+import { featuredHomeCategories, featuredRestaurants, homeImages, recommendedRestaurants } from "@/data/mock/home";
 
 export default function Home() {
   return (
     <div className="overflow-hidden pb-14 sm:pb-20">
       <section aria-labelledby="home-heading" className="mx-auto max-w-6xl px-4 pt-5 sm:px-8 sm:pt-8 lg:px-10">
-        <div className="grid overflow-hidden rounded-[2rem] bg-olive text-on-brand md:grid-cols-[1.05fr_0.95fr]">
-          <div className="flex flex-col justify-center px-6 py-8 sm:px-9 sm:py-11 lg:px-12 lg:py-14">
-            <span className="mb-4 inline-flex w-fit rounded-full border border-surface/25 bg-surface/10 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-on-brand">
+        <div className="grid overflow-hidden rounded-2xl bg-surface text-ink shadow-sm shadow-ink/5 md:grid-cols-[1.05fr_0.95fr]">
+          <div className="flex flex-col justify-center px-5 py-6 sm:px-9 sm:py-10 lg:px-12 lg:py-12">
+            <span className="mb-3 inline-flex w-fit rounded-full bg-terracotta/10 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.12em] text-terracotta">
               Una guía para comer rico en Uruguay
             </span>
-            <h1 className="max-w-xl text-balance font-sans text-3xl font-extrabold leading-tight tracking-[-0.04em] sm:text-4xl lg:text-5xl" id="home-heading">
+            <h1 className="max-w-xl text-balance font-sans text-3xl font-extrabold leading-tight tracking-[-0.04em] text-olive sm:text-4xl lg:text-5xl" id="home-heading">
               ¿Qué tenés ganas de comer hoy?
             </h1>
-            <p className="mt-3 max-w-lg text-sm leading-relaxed text-on-brand/90 sm:mt-4 sm:text-base">
+            <p className="mt-2 max-w-lg text-sm leading-relaxed text-ink/70 sm:mt-3 sm:text-base">
               Encontrá un lugar para tu próximo antojo, desde un café tranquilo hasta una buena pizza para compartir.
             </p>
 
-            <form action="/buscar" className="mt-6 rounded-2xl bg-surface p-2 shadow-lg shadow-ink/10 sm:mt-7 sm:flex sm:items-center">
+            <form action="/buscar" className="mt-4 rounded-2xl border border-border bg-cream p-1.5 shadow-sm sm:mt-5 sm:flex sm:items-center">
               <label className="sr-only" htmlFor="home-search">Buscá un restaurante o plato</label>
               <input
                 autoComplete="off"
@@ -31,8 +31,9 @@ export default function Home() {
                 placeholder="Restaurante, plato o antojo..."
                 type="search"
               />
-              <button
-                className="mt-1 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-terracotta px-5 font-bold text-on-brand transition-colors hover:bg-olive focus-visible:outline-surface sm:mt-0 sm:w-auto"
+              <Button
+                className="mt-1 w-full sm:mt-0 sm:w-auto"
+                variant="primary"
                 type="submit"
               >
                 <svg aria-hidden="true" className="h-4 w-4" fill="none" viewBox="0 0 24 24">
@@ -40,12 +41,12 @@ export default function Home() {
                   <path d="m16 16 4.5 4.5" stroke="currentColor" strokeLinecap="round" strokeWidth="1.8" />
                 </svg>
                 Buscar
-              </button>
+              </Button>
             </form>
-            <p className="mt-3 text-xs text-on-brand/75">La búsqueda recorre restaurantes, recetas y mercados con datos de muestra.</p>
+            <p className="mt-2 text-xs text-ink/60">Buscá platos, ingredientes y comercios en las tres secciones.</p>
           </div>
 
-          <div className="relative mx-3 mb-3 aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-sage md:m-3 md:min-h-[25rem] md:aspect-auto lg:m-4 lg:ml-0">
+          <div className="relative mx-2 mb-2 aspect-[16/7] overflow-hidden rounded-[1.25rem] bg-muted sm:mx-3 sm:mb-3 sm:aspect-[16/8] md:m-3 md:min-h-[25rem] md:aspect-auto lg:m-4 lg:ml-0">
             <ImageWithFallback
               alt={`${homeImages.pasta.alt}. Fotografía ilustrativa de Unsplash.`}
               className="object-cover"
@@ -62,20 +63,23 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="categories-heading" className="mx-auto mt-12 max-w-6xl px-5 sm:mt-16 sm:px-8 lg:px-10">
+      <section aria-labelledby="categories-heading" className="mx-auto mt-9 max-w-6xl px-5 sm:mt-14 sm:px-8 lg:px-10">
         <SectionHeading
           description="Elegí por dónde arrancar y encontrá algo rico para disfrutar."
           id="categories-heading"
           title="¿Qué se te antoja?"
         />
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
-          {homeCategories.map((category) => (
-            <CategoryCard key={category.slug} {...category} />
-          ))}
+        <div aria-label="Categorías destacadas; deslizá para recorrerlas" className="-mx-5 overflow-x-auto overscroll-x-contain px-5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:overflow-visible sm:px-0">
+          <div className="flex snap-x snap-mandatory gap-3 sm:grid sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
+            {featuredHomeCategories.map((category) => (
+              <CategoryCard className="w-[min(72vw,220px)] shrink-0 snap-start sm:w-auto sm:shrink" key={category.slug} {...category} />
+            ))}
+          </div>
         </div>
+        <ButtonLink className="mt-3" href="/categorias" variant="tertiary">Ver todas las categorías <span aria-hidden="true">→</span></ButtonLink>
       </section>
 
-      <section aria-labelledby="featured-heading" className="mx-auto mt-14 max-w-6xl px-5 sm:mt-20 sm:px-8 lg:px-10">
+      <section aria-labelledby="featured-heading" className="mx-auto mt-10 max-w-6xl px-5 sm:mt-16 sm:px-8 lg:px-10">
         <SectionHeading
           description="Lugares y platos de muestra para mostrarte cómo se verá el catálogo."
           href="/restaurantes"
@@ -93,15 +97,15 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="recommended-heading" className="mx-auto mt-14 max-w-6xl px-5 sm:mt-20 sm:px-8 lg:px-10">
-        <div className="rounded-[2rem] border border-terracotta/25 border-t-4 bg-muted p-4 sm:p-7 lg:p-8">
+      <section aria-labelledby="recommended-heading" className="mx-auto mt-10 max-w-6xl px-5 sm:mt-16 sm:px-8 lg:px-10">
+        <div className="mx-auto max-w-6xl">
           <SectionHeading
             description="Una selección editorial de muestra para descubrir con calma."
             id="recommended-heading"
             title="Recomendados por Qué comemos hoy"
             tone="terracotta"
           />
-          <div className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+          <div className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
             {recommendedRestaurants.map((restaurant) => (
               <RestaurantCard key={restaurant.slug} recommended restaurant={restaurant} />
             ))}
@@ -112,17 +116,17 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto mt-14 max-w-6xl px-5 sm:mt-20 sm:px-8 lg:px-10" aria-labelledby="home-cta-heading">
-        <div className="flex flex-col gap-5 rounded-3xl border border-terracotta/20 bg-surface px-5 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-8">
+      <section className="mx-auto mt-12 max-w-6xl border-t border-border px-5 pt-6 sm:mt-20 sm:px-8 sm:pt-8 lg:px-10" aria-labelledby="home-cta-heading">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="text-xl font-extrabold tracking-tight text-olive sm:text-2xl" id="home-cta-heading">
               Siempre hay algo rico por descubrir
             </h2>
             <p className="mt-2 text-sm text-ink/70 sm:text-base">Seguí explorando ideas para tu próxima salida.</p>
           </div>
-          <Link className="inline-flex min-h-12 w-fit items-center justify-center rounded-xl bg-olive px-5 font-bold text-on-brand transition-colors hover:bg-sage" href="/restaurantes">
+          <ButtonLink className="px-5" href="/restaurantes" variant="primary">
             Explorá lugares <span aria-hidden="true" className="ml-2">→</span>
-          </Link>
+          </ButtonLink>
         </div>
       </section>
     </div>

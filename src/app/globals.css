@@ -2,28 +2,45 @@
 
 :root {
   color-scheme: light;
-  --brand-olive: #596344;
-  --brand-cream: #f4ebdd;
-  --brand-terracotta: #925a3f;
-  --brand-sage: #676d51;
-  --brand-ink: #302f29;
-  --brand-surface: #fbf7ef;
-  --brand-muted: #eee4d4;
-  --brand-border: #e3d7c6;
-  --brand-on-accent: #fbf7ef;
+  --brand-olive: #536b4c;
+  --brand-deep: #40563d;
+  --brand-cream: #f6f8f4;
+  --brand-terracotta: #c98263;
+  --brand-sage: #b8c8ae;
+  --brand-sage-surface: #e4ece0;
+  --brand-ink: #263328;
+  --brand-surface: #ffffff;
+  --brand-sand: #e9e1d0;
+  --brand-muted: #f0f4ed;
+  --brand-elevated: #f8faf7;
+  --brand-border: #e0e7dd;
+  --brand-on-accent: #ffffff;
+  --brand-on-terracotta: #1d2a20;
+  --brand-butter: #f2e8c9;
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --brand-olive: #b5c19c;
-  --brand-cream: #19241f;
-  --brand-terracotta: #d6a080;
-  --brand-sage: #a8b197;
-  --brand-ink: #f1eddf;
-  --brand-surface: #24332c;
-  --brand-muted: #202d27;
-  --brand-border: #3b4b41;
-  --brand-on-accent: #19241f;
+  --brand-olive: #617a58;
+  --brand-deep: #385440;
+  --brand-cream: #101d16;
+  --brand-terracotta: #d38b6d;
+  --brand-sage: #829778;
+  --brand-sage-surface: #203529;
+  --brand-ink: #f2f0e6;
+  --brand-surface: #192a20;
+  --brand-sand: #203529;
+  --brand-muted: #203529;
+  --brand-elevated: #263b2d;
+  --brand-border: #304438;
+  --brand-on-accent: #f2f0e6;
+  --brand-on-terracotta: #101d16;
+  --brand-butter: #263b2d;
+}
+
+:root[data-theme="dark"] .text-olive,
+:root[data-theme="dark"] .text-deep {
+  color: var(--brand-ink);
 }
 
 :root:not([data-theme="dark"]) .theme-icon-moon,
@@ -33,14 +50,20 @@
 
 @theme inline {
   --color-olive: var(--brand-olive);
+  --color-deep: var(--brand-deep);
   --color-cream: var(--brand-cream);
   --color-terracotta: var(--brand-terracotta);
   --color-sage: var(--brand-sage);
+  --color-sage-surface: var(--brand-sage-surface);
   --color-ink: var(--brand-ink);
   --color-surface: var(--brand-surface);
+  --color-sand: var(--brand-sand);
+  --color-elevated: var(--brand-elevated);
   --color-border: var(--brand-border);
   --color-muted: var(--brand-muted);
   --color-on-brand: var(--brand-on-accent);
+  --color-on-terracotta: var(--brand-on-terracotta);
+  --color-butter: var(--brand-butter);
   --font-sans: "Manrope", "DM Sans", Arial, sans-serif;
 }
 
@@ -61,7 +84,14 @@ body {
   font-family: "Manrope", "DM Sans", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  background-image: radial-gradient(ellipse at 8% 0%, color-mix(in srgb, var(--brand-terracotta) 4%, transparent), transparent 36rem);
+  background-image: radial-gradient(ellipse at 8% 0%, color-mix(in srgb, var(--brand-sage) 8%, transparent), transparent 36rem);
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+body :where(header, footer, nav, section, article, form, dialog, input, textarea, select, button) {
+  transition-property: background-color, border-color, color;
+  transition-duration: 180ms;
+  transition-timing-function: ease;
 }
 
 :focus-visible {
@@ -76,6 +106,11 @@ body {
 
 .toast-enter {
   animation: toast-enter 180ms ease-out both;
+}
+
+@keyframes image-shimmer {
+  from { transform: translateX(0); }
+  to { transform: translateX(300%); }
 }
 
 .route-enter {
@@ -108,5 +143,10 @@ body {
 
   .route-enter {
     animation: none;
+  }
+
+  body,
+  body :where(header, footer, nav, section, article, form, dialog, input, textarea, select, button) {
+    transition-duration: 0.01ms;
   }
 }

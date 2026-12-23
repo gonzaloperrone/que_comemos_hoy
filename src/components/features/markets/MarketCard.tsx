@@ -2,54 +2,20 @@ import Link from "next/link";
 import { ImageWithFallback } from "@/components/ui/ImageWithFallback";
 import { FavoriteButton } from "@/components/features/activity/FavoriteButton";
 
-type MarketCardProps = {
-  market: {
-    slug: string;
-    name: string;
-    description: string;
-    category: string;
-    neighborhood: string;
-    products: readonly string[];
-    image: { src: string; alt: string };
-  };
-  distanceLabel?: string;
-};
+type MarketCardProps = { market: { slug: string; name: string; description: string; category: string; neighborhood: string; products: readonly string[]; image: { src: string; alt: string } }; distanceLabel?: string };
 
 export function MarketCard({ market, distanceLabel }: MarketCardProps) {
-  return (
-    <article className="group relative overflow-hidden rounded-3xl border border-sage/25 bg-surface shadow-sm shadow-ink/5 transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-1 hover:border-sage/50 hover:shadow-md motion-reduce:transform-none motion-reduce:transition-none">
-    <div className="absolute right-3 top-3 z-10"><FavoriteButton compact kind="market" name={market.name} slug={market.slug} /></div>
-    <Link aria-label={`Ver ficha del comercio de muestra ${market.name}`} className="block focus-visible:outline-offset-[-3px]" href={`/mercados/${market.slug}`}>
-      <div className="relative aspect-[4/3] overflow-hidden bg-cream">
-        <ImageWithFallback
-          alt={`${market.image.alt}. Imagen ilustrativa, no corresponde al comercio de muestra.`}
-          className="object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transform-none motion-reduce:transition-none"
-          fill
-          quality={75}
-          sizes="(max-width: 639px) 90vw, (max-width: 1023px) 46vw, 31vw"
-          src={market.image.src}
-        />
-        <span className="absolute left-3 top-3 rounded-full bg-sage/95 px-3 py-1.5 text-[0.65rem] font-extrabold uppercase tracking-[0.12em] text-on-brand shadow-sm">
-          Comercio demo · foto ilustrativa
-        </span>
-      </div>
-      <div className="p-4 sm:p-5">
-        <p className="text-xs font-bold uppercase tracking-[0.12em] text-terracotta">{market.category}</p>
-        <h2 className="mt-2 text-lg font-extrabold leading-snug text-sage sm:text-xl">{market.name}</h2>
-        <p className="mt-1 text-sm text-ink/65">{market.neighborhood}{distanceLabel ? ` · A ${distanceLabel}` : ""}</p>
-        <p className="mt-2 text-sm leading-relaxed text-ink/75">{market.description}</p>
-        <div className="mt-4 border-t border-border pt-3">
-          <h3 className="text-xs font-bold uppercase tracking-wide text-ink/60">Productos de ejemplo</h3>
-          <ul aria-label={`Productos de ${market.name}`} className="mt-2 flex flex-wrap gap-1.5">
-            {market.products.map((product) => (
-              <li className="rounded-full border border-sage/20 bg-sage/10 px-2.5 py-1 text-xs font-medium text-olive" key={product}>
-                {product}
-              </li>
-            ))}
-          </ul>
-        </div>
+  return <article className="group relative flex h-[120px] overflow-hidden rounded-xl bg-surface transition-colors hover:bg-elevated sm:h-auto sm:block sm:rounded-2xl">
+    <Link aria-label={`Ver ficha del comercio de muestra ${market.name}`} className="flex min-w-0 flex-1 rounded-xl focus-visible:outline-offset-[-3px] sm:block sm:rounded-2xl" href={`/mercados/${market.slug}`}>
+      <div className="relative aspect-square h-full w-[clamp(100px,30vw,115px)] shrink-0 overflow-hidden bg-sand sm:aspect-[4/3] sm:h-auto sm:w-full"><ImageWithFallback alt={`${market.image.alt}. Imagen ilustrativa, no corresponde al comercio de muestra.`} className="object-cover transition-transform duration-200 group-hover:scale-[1.02] motion-reduce:transform-none" fill quality={75} sizes="(max-width: 639px) 115px, (max-width: 1023px) 46vw, 31vw" src={market.image.src}/></div>
+      <div className="flex min-w-0 flex-1 flex-col justify-center p-2 pr-11 sm:block sm:p-4 sm:pr-5 lg:p-5">
+        <p className="truncate text-xs font-semibold text-sage sm:text-sm">{market.category}<span className="ml-1 font-normal text-ink/55">· ejemplo</span></p>
+        <h2 className="mt-0.5 line-clamp-2 text-sm font-extrabold leading-[1.1rem] text-ink group-hover:text-deep sm:mt-1.5 sm:text-lg sm:leading-snug lg:text-xl">{market.name}</h2>
+        <p className="mt-0.5 truncate text-xs leading-tight text-ink/65 sm:mt-2 sm:text-sm">{market.neighborhood}{distanceLabel ? ` · ${distanceLabel}` : ""}</p>
+        <p className="mt-0.5 line-clamp-2 text-xs leading-[0.85rem] text-ink/65 sm:mt-2 sm:text-sm sm:leading-relaxed">{market.description}</p>
+        <ul aria-label={`Productos de muestra de ${market.name}`} className="mt-3 hidden flex-wrap gap-1.5 sm:flex">{market.products.slice(0, 2).map((product) => <li className="rounded-lg bg-sand px-2 py-1 text-xs font-medium text-ink/75" key={product}>{product}</li>)}</ul>
       </div>
     </Link>
-    </article>
-  );
+    <div className="absolute right-0.5 top-0.5 z-10 sm:right-2 sm:top-2"><FavoriteButton compact kind="market" name={market.name} slug={market.slug}/></div>
+  </article>;
 }

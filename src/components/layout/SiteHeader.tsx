@@ -23,12 +23,8 @@ export function SiteHeader() {
           <HeaderAccountLink />
         </nav>
 
-        <div className="hidden lg:block">
+        <div className="shrink-0 lg:ml-2">
           <ThemeSelector />
-        </div>
-        <div className="flex items-center gap-1 lg:hidden">
-          <ThemeSelector />
-          <HeaderAccountLink />
         </div>
       </div>
     </header>

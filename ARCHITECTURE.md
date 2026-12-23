@@ -112,6 +112,15 @@ Previsto:
 
 No implementar ahora ni añadir claves de Supabase.
 
+## 6.1 PWA administrativa futura
+
+- La PWA administrativa reutilizará la misma aplicación Next.js y la misma base Supabase que la web pública; no se creará una aplicación independiente ni se duplicará el backend.
+- Se instalará en Windows y abrirá en una ventana independiente. Su nombre será **Qué comemos hoy – Administración** y tendrá ícono y acceso directo propios.
+- Su URL inicial llevará directamente a `/admin`. La web pública continuará accesible desde el navegador y no dependerá de instalar la PWA.
+- Gonzalo y Luciana tendrán cuentas individuales. La sesión se mantendrá de forma segura entre aperturas mientras permanezca vigente; cuando caduque, se pedirá autenticación otra vez.
+- La autorización de administrador se comprobará en el servidor para cada ruta y operación protegida, además de las políticas de base de datos. Ocultar enlaces en la interfaz no constituye autorización.
+- El manifiesto de instalación, los íconos y el comportamiento de ventana corresponden a una etapa futura. No implementar PWA, sesión real ni conexión a Supabase durante la fase visual actual.
+
 ## 7. Calidad
 
 Scripts esperados:

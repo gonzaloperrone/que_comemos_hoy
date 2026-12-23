@@ -1,17 +1,19 @@
 "use client";
 
 import { useTheme } from "./ThemeProvider";
+import { Button } from "@/components/ui/Button";
 
 export function ThemeSelector() {
   const { isDark, toggleTheme } = useTheme();
 
   return (
-    <button
-      aria-label="Alternar entre tema claro y oscuro"
+    <Button
+      variant="icon"
+      aria-label={isDark ? "Cambiar al tema claro" : "Cambiar al tema oscuro"}
       aria-pressed={isDark}
-      className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-border bg-surface text-olive transition-[background-color,border-color,color] duration-200 hover:border-olive hover:bg-muted focus-visible:outline-offset-2 motion-reduce:transition-none"
+      className="relative z-10 touch-manipulation border border-border bg-surface transition-[background-color,border-color,color] hover:border-terracotta/40"
       onClick={toggleTheme}
-      title="Alternar tema claro y oscuro"
+      title={isDark ? "Cambiar al tema claro" : "Cambiar al tema oscuro"}
       type="button"
     >
       <svg aria-hidden="true" className="theme-icon-sun h-5 w-5" fill="none" viewBox="0 0 24 24">
@@ -21,6 +23,6 @@ export function ThemeSelector() {
       <svg aria-hidden="true" className="theme-icon-moon h-5 w-5" fill="none" viewBox="0 0 24 24">
         <path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.7" />
       </svg>
-    </button>
+    </Button>
   );
 }

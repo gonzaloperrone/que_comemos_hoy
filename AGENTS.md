@@ -23,6 +23,7 @@ Construir Qué comemos hoy siguiendo estrictamente `PROJECT_SPEC.md`, `ARCHITECT
 - No añadir pagos, reservas ni delivery.
 - Usar datos mock centralizados y claramente ficticios.
 - Las interacciones de demostración deben identificarse como tales y nunca fingir que guardaron información de forma persistente.
+- Las decisiones futuras sobre Supabase y la PWA administrativa se documentan, pero no se implementan en la etapa visual actual.
 
 ## Identidad visual obligatoria
 

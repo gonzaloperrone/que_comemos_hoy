@@ -1,21 +1,21 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useSyncExternalStore, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
 export type ThemeChoice = "light" | "dark" | "system";
-
-type ThemeContextValue = {
-  isDark: boolean;
-  toggleTheme: () => void;
-};
+type ThemeContextValue = { isDark: boolean; toggleTheme: () => void };
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 const storageKey = "qch-theme";
-const changeEvent = "qch-theme-change";
-let memoryChoice: ThemeChoice = "system";
 
-function isThemeChoice(value: string | null): value is ThemeChoice {
-  return value === "light" || value === "dark" || value === "system";
+function readThemeChoice(): ThemeChoice {
+  try {
+    const stored = window.localStorage.getItem(storageKey);
+    if (stored === "light" || stored === "dark" || stored === "system") return stored;
+  } catch {
+    // Keep this tab functional if storage is unavailable.
+  }
+  return "system";
 }
 
 function applyTheme(choice: ThemeChoice, systemPrefersDark: boolean) {
@@ -24,60 +24,62 @@ function applyTheme(choice: ThemeChoice, systemPrefersDark: boolean) {
   document.documentElement.dataset.themeChoice = choice;
 }
 
-function getChoiceSnapshot(): ThemeChoice {
-  try {
-    const storedChoice = window.localStorage.getItem(storageKey);
-    if (isThemeChoice(storedChoice)) return storedChoice;
-  } catch {
-    // Fall back to this-tab state when local storage is unavailable.
-  }
-  return memoryChoice;
-}
-
-function subscribeToChoice(callback: () => void) {
-  window.addEventListener("storage", callback);
-  window.addEventListener(changeEvent, callback);
-  return () => {
-    window.removeEventListener("storage", callback);
-    window.removeEventListener(changeEvent, callback);
-  };
-}
-
-function updateChoice(choice: Exclude<ThemeChoice, "system">) {
-  memoryChoice = choice;
-  try {
-    window.localStorage.setItem(storageKey, choice);
-  } catch {
-    // The theme still works for this tab when storage is blocked.
-  }
-  window.dispatchEvent(new Event(changeEvent));
-}
-
-function subscribeToSystemTheme(callback: () => void) {
-  const media = window.matchMedia("(prefers-color-scheme: dark)");
-  media.addEventListener("change", callback);
-  return () => media.removeEventListener("change", callback);
-}
-
-function getSystemThemeSnapshot() {
-  return window.matchMedia("(prefers-color-scheme: dark)").matches;
-}
-
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const choice = useSyncExternalStore(subscribeToChoice, getChoiceSnapshot, (): ThemeChoice => "system");
-  const systemPrefersDark = useSyncExternalStore(subscribeToSystemTheme, getSystemThemeSnapshot, () => false);
+  const [choice, setChoice] = useState<ThemeChoice>("system");
+  const [systemPrefersDark, setSystemPrefersDark] = useState(false);
+  const choiceRef = useRef<ThemeChoice>("system");
   const isDark = choice === "dark" || (choice === "system" && systemPrefersDark);
 
   useEffect(() => {
-    applyTheme(choice, systemPrefersDark);
-  }, [choice, systemPrefersDark]);
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    const initialChoice = readThemeChoice();
+    const initialSystemTheme = media.matches;
+    choiceRef.current = initialChoice;
+    applyTheme(initialChoice, initialSystemTheme);
+    let active = true;
+    queueMicrotask(() => {
+      if (!active || choiceRef.current !== initialChoice) return;
+      setChoice(initialChoice);
+      setSystemPrefersDark(initialSystemTheme);
+    });
+
+    const onSystemThemeChange = (event: MediaQueryListEvent) => {
+      setSystemPrefersDark(event.matches);
+      if (choiceRef.current === "system") applyTheme("system", event.matches);
+    };
+    const onStorageChange = (event: StorageEvent) => {
+      if (event.key !== storageKey && event.key !== null) return;
+      const nextChoice = readThemeChoice();
+      choiceRef.current = nextChoice;
+      setChoice(nextChoice);
+      applyTheme(nextChoice, media.matches);
+    };
+
+    media.addEventListener("change", onSystemThemeChange);
+    window.addEventListener("storage", onStorageChange);
+    return () => {
+      active = false;
+      media.removeEventListener("change", onSystemThemeChange);
+      window.removeEventListener("storage", onStorageChange);
+    };
+  }, []);
 
   const toggleTheme = useCallback(() => {
-    updateChoice(isDark ? "light" : "dark");
-  }, [isDark]);
+    // Read the already-applied document theme so the first tap also agrees
+    // with the pre-hydration system preference.
+    const currentIsDark = document.documentElement.dataset.theme === "dark";
+    const nextChoice: Exclude<ThemeChoice, "system"> = currentIsDark ? "light" : "dark";
+    choiceRef.current = nextChoice;
+    setChoice(nextChoice);
+    try {
+      window.localStorage.setItem(storageKey, nextChoice);
+    } catch {
+      // The active tab keeps the selected preference in React state.
+    }
+    applyTheme(nextChoice, systemPrefersDark);
+  }, [systemPrefersDark]);
 
   const value = useMemo(() => ({ isDark, toggleTheme }), [isDark, toggleTheme]);
-
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
 

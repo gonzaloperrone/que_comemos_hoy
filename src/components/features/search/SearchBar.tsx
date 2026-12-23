@@ -1,3 +1,5 @@
+import { Button } from "@/components/ui/Button";
+
 type SearchBarProps = {
   initialValue?: string;
   placeholder?: string;
@@ -20,13 +22,13 @@ export function SearchBar({
         placeholder={placeholder}
         type="search"
       />
-      <button className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-olive px-5 font-bold text-on-brand transition-colors hover:bg-sage" type="submit">
+      <Button className="min-h-12 px-5" type="submit" variant="primary">
         <svg aria-hidden="true" className="h-4 w-4" fill="none" viewBox="0 0 24 24">
           <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" strokeWidth="1.8" />
           <path d="m16 16 4.5 4.5" stroke="currentColor" strokeLinecap="round" strokeWidth="1.8" />
         </svg>
         Buscar
-      </button>
+      </Button>
     </form>
   );
 }
